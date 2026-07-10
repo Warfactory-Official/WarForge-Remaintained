@@ -34,7 +34,9 @@ public class PacketRemoveClaim extends PacketBase
 	@Override
 	public void handleServerSide(EntityPlayerMP playerEntity) 
 	{
-		WarForgeMod.FACTIONS.requestRemoveClaim(playerEntity, pos);
+		if (ChunkRange.allows(playerEntity, pos.toChunkPos())) {
+			WarForgeMod.FACTIONS.requestRemoveClaim(playerEntity, pos);
+		}
 	}
 
 	@Override

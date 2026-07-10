@@ -33,7 +33,9 @@ public class PacketDeclareSiege extends PacketBase {
 
     @Override
     public void handleServerSide(EntityPlayerMP playerEntity) {
-        WarForgeMod.FACTIONS.requestDeclareSiege(playerEntity, targetChunk, fromChunk);
+        if (ChunkRange.allows(playerEntity, targetChunk)) {
+            WarForgeMod.FACTIONS.requestDeclareSiege(playerEntity, targetChunk, fromChunk);
+        }
     }
 
     @Override
