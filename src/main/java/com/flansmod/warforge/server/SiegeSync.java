@@ -4,7 +4,6 @@ import com.flansmod.warforge.common.WarForgeConfig;
 import com.flansmod.warforge.common.WarForgeMod;
 import com.flansmod.warforge.common.network.PacketSiegeCampProgressUpdate;
 import com.flansmod.warforge.common.network.SiegeCampProgressInfo;
-import com.flansmod.warforge.common.util.DimBlockPos;
 import com.flansmod.warforge.common.util.DimChunkPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -120,18 +119,6 @@ public final class SiegeSync {
         for (DimChunkPos siegePos : new ArrayList<>(hub.sieges.entries().keySet())) {
             sendInfoToNearby(siegePos);
         }
-    }
-
-    /** Client-side wipe of every remembered siege (identical attacker and defender name = clear). */
-    public static PacketSiegeCampProgressUpdate clearSiegeData() {
-        PacketSiegeCampProgressUpdate packet = new PacketSiegeCampProgressUpdate();
-        packet.info = new SiegeCampProgressInfo();
-        packet.info.expiredTicks = 0;
-        packet.info.attackingName = "c";
-        packet.info.defendingName = "c";
-        packet.info.attackingPos = DimBlockPos.ZERO;
-        packet.info.defendingPos = DimBlockPos.ZERO;
-        return packet;
     }
 
     private static void sendAround(PacketSiegeCampProgressUpdate packet, DimChunkPos chunk) {

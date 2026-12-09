@@ -9,7 +9,7 @@ import com.flansmod.warforge.common.network.PacketVeinEntries;
 import com.flansmod.warforge.common.network.SyncQueueHandler;
 import com.flansmod.warforge.common.util.DimChunkPos;
 import com.flansmod.warforge.compat.Players;
-import com.flansmod.warforge.server.SiegeSync;
+import com.flansmod.warforge.common.network.PacketSiegeCampProgressUpdate;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
@@ -36,7 +36,7 @@ public final class PlayerSyncService {
         WarForgeMod.FACTIONS.mapSync.sendAll(player);
         ClaimMapView.send(player, new DimChunkPos(player.level().dimension(), player.blockPosition()), WarForgeConfig.CLAIM_MANAGER_RADIUS);
 
-        NETWORK.sendTo(SiegeSync.clearSiegeData(), player);
+        NETWORK.sendTo(PacketSiegeCampProgressUpdate.clearPacket(), player);
         WarForgeMod.FACTIONS.siegeSync.sendAllInfoToNearby();
         syncConfigDependentData(player, task -> SyncQueueHandler.enqueue(player, () -> task.accept(player)));
     }
