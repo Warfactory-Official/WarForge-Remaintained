@@ -231,8 +231,8 @@ Each section holds `"<Section> - <Key>"`:
 | Section | Differences from base |
 |---|---|
 | `Unclaimed` | `Explosion Damage` true |
-| `SafeZone` | Break/Place/Interact/Use, all damage dealt and taken, `Block Removal`, mob spawns and entry, mount/dismount, foreign fluid, foreign piston: false. Place and break whitelists empty; interact whitelist `minecraft:ender_chest`, `minecraft:lever`, `#minecraft:buttons`, `warforge:leaderboard` |
-| `WarZone` | Break/Place, `Block Removal`, foreign fluid, foreign piston false. Break and place whitelist `minecraft:cobweb`, `minecraft:tnt`, `minecraft:end_crystal`; interact whitelist as `SafeZone` |
+| `SafeZone` | Break/Place/Interact/Use, all damage dealt and taken, `Block Removal`, mob spawns and entry, mount/dismount, foreign fluid, foreign piston: false. Place and break whitelists empty; interact whitelist `minecraft:ender_chest`, `minecraft:lever`, `#minecraft:buttons`, the four `warforge:*leaderboard` blocks |
+| `WarZone` | Break/Place, `Block Removal`, foreign fluid, foreign piston false. Break and place whitelist `minecraft:cobweb`, `minecraft:tnt`; interact whitelist as `SafeZone` |
 | `CitadelFoe`, `ClaimFoe` | Break/Place/Interact/Use, mount/dismount, foreign fluid, foreign piston false |
 | `ClaimAlly` | Break/Place false |
 | `SiegedFriend`, `SiegedFoe` | `Explosion Damage` true; otherwise base |

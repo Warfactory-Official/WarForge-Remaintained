@@ -219,7 +219,7 @@ public class WarForgeConfig {
         SAFE_ZONE.EXPLOSION_DAMAGE = false;
         SAFE_ZONE.BLOCK_BREAK_WHITELIST_IDS = new String[]{};
         SAFE_ZONE.BLOCK_PLACE_WHITELIST_IDS = new String[]{};
-        SAFE_ZONE.BLOCK_INTERACT_WHITELIST_IDS = new String[]{"minecraft:ender_chest", "minecraft:lever", "#minecraft:buttons", "warforge:leaderboard"};
+        SAFE_ZONE.BLOCK_INTERACT_WHITELIST_IDS = new String[]{"minecraft:ender_chest", "minecraft:lever", "#minecraft:buttons", "warforge:topleaderboard", "warforge:wealthleaderboard", "warforge:notorietyleaderboard", "warforge:legacyleaderboard"};
         SAFE_ZONE.ALLOW_MOB_SPAWNS = false;
         SAFE_ZONE.ALLOW_MOB_ENTRY = false;
         SAFE_ZONE.ALLOW_MOUNT_ENTITY = false;
@@ -239,9 +239,9 @@ public class WarForgeConfig {
         WAR_ZONE.PLAYER_DEAL_DAMAGE = true;
         WAR_ZONE.BLOCK_REMOVAL = false;
         WAR_ZONE.EXPLOSION_DAMAGE = false;
-        WAR_ZONE.BLOCK_BREAK_WHITELIST_IDS = new String[]{"minecraft:cobweb", "minecraft:tnt", "minecraft:end_crystal"};
-        WAR_ZONE.BLOCK_PLACE_WHITELIST_IDS = new String[]{"minecraft:cobweb", "minecraft:tnt", "minecraft:end_crystal"};
-        WAR_ZONE.BLOCK_INTERACT_WHITELIST_IDS = new String[]{"minecraft:ender_chest", "minecraft:lever", "#minecraft:buttons", "warforge:leaderboard"};
+        WAR_ZONE.BLOCK_BREAK_WHITELIST_IDS = new String[]{"minecraft:cobweb", "minecraft:tnt"};
+        WAR_ZONE.BLOCK_PLACE_WHITELIST_IDS = new String[]{"minecraft:cobweb", "minecraft:tnt"};
+        WAR_ZONE.BLOCK_INTERACT_WHITELIST_IDS = new String[]{"minecraft:ender_chest", "minecraft:lever", "#minecraft:buttons", "warforge:topleaderboard", "warforge:wealthleaderboard", "warforge:notorietyleaderboard", "warforge:legacyleaderboard"};
 
         CITADEL_FOE.BREAK_BLOCKS = false;
         CITADEL_FOE.PLACE_BLOCKS = false;
