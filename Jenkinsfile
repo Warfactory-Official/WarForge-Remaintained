@@ -4,6 +4,8 @@ def golem = '.github/scripts/install-golem-core.sh "$(grep -m1 -oP \'golemcore-[
 
 wfBuild(
     repo: 'WarForge-Remaintained',
+    upstream: ['WF-Chat/main'],
+    await: ['WF-Chat/main'],
     jdk: '25',
     ci: false,
     branches: ['multi-version'],

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Golem Core GitHub release -dev jars -> ~/.m2 as dev.golem:golemcore-<loader>-<mc>:<ver>+<mc> (compileOnly deps.golem).
+# Golem Core GitHub release -dev jars -> $WF_M2 (default ~/.m2/repository) as dev.golem:golemcore-<loader>-<mc>:<ver>+<mc> (compileOnly deps.golem).
 #   install-golem-core.sh <version>
 set -euo pipefail
 
@@ -13,7 +13,7 @@ for node in "${NODES[@]}"; do
     gav="golemcore-$loader-$mc"
     ver="$VERSION+$mc"
     gh release download "v$VERSION" -R Warfactory-Official/Golem-Core -p "golemcore-$loader-$ver-dev.jar" -D "$TMP"
-    dir="$HOME/.m2/repository/dev/golem/$gav/$ver"
+    dir="${WF_M2:-$HOME/.m2/repository}/dev/golem/$gav/$ver"
     mkdir -p "$dir"
     cp "$TMP/golemcore-$loader-$ver-dev.jar" "$dir/$gav-$ver.jar"
     cat > "$dir/$gav-$ver.pom" <<POM
