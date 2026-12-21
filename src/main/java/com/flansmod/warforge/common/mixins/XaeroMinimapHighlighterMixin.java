@@ -1,6 +1,7 @@
 package com.flansmod.warforge.common.mixins;
 
 import com.flansmod.warforge.client.xaero.MinimapClaimHighlighter;
+import com.flansmod.warforge.client.xaero.MinimapFactionTerrainHighlighter;
 import com.flansmod.warforge.client.xaero.XaeroRefresh;
 import com.mojang.logging.LogUtils;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,6 +23,7 @@ public abstract class XaeroMinimapHighlighterMixin {
     @Inject(method = "end", at = @At("HEAD"), require = 0)
     private void warforge$addClaimHighlighter(CallbackInfo ci) {
         try {
+            register(new MinimapFactionTerrainHighlighter());
             register(new MinimapClaimHighlighter());
             XaeroRefresh.listenForMinimap();
         } catch (Throwable t) {

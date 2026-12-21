@@ -46,6 +46,7 @@ public class ClientTickHandler {
         standingDim = null;
         ClientSession.reset();
         PacketClaimCacheState.clearDecoded();
+        ClientFactionMap.clear();
     }
 
     @SubscribeEvent

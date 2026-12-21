@@ -1,6 +1,7 @@
 package com.flansmod.warforge.client.xaero;
 
 import com.flansmod.warforge.client.ClientBorderCache;
+import com.flansmod.warforge.client.ClientFactionMap;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -25,7 +26,7 @@ public final class XaeroRefresh {
 
     public static void listenForWorldMap() {
         if (WORLD_MAP_LISTENING.compareAndSet(false, true)) {
-            ClientBorderCache.addListener(new RegionListener() {
+            RegionListener listener = new RegionListener() {
                 @Override
                 void refresh(ResourceKey<Level> dim, int regionX, int regionZ, boolean all) {
                     WorldMapSession session = WorldMapSession.getCurrentSession();
@@ -42,13 +43,15 @@ public final class XaeroRefresh {
                         dimension.getHighlightHandler().clearCachedHash(regionX, regionZ);
                     }
                 }
-            });
+            };
+            ClientBorderCache.addListener(listener);
+            ClientFactionMap.addListener(listener.terrain());
         }
     }
 
     public static void listenForMinimap() {
         if (MINIMAP_LISTENING.compareAndSet(false, true)) {
-            ClientBorderCache.addListener(new RegionListener() {
+            RegionListener listener = new RegionListener() {
                 @Override
                 void refresh(ResourceKey<Level> dim, int regionX, int regionZ, boolean all) {
                     XaeroMinimapSession session = XaeroMinimapSession.getCurrentSession();
@@ -64,13 +67,29 @@ public final class XaeroRefresh {
                         handler.requestRefresh(regionX, regionZ);
                     }
                 }
-            });
+            };
+            ClientBorderCache.addListener(listener);
+            ClientFactionMap.addListener(listener.terrain());
         }
     }
 
     /** Errors logged, never reach the packet handler. */
     private abstract static class RegionListener implements ClientBorderCache.Listener {
         abstract void refresh(ResourceKey<Level> dim, int regionX, int regionZ, boolean all);
+
+        ClientFactionMap.Listener terrain() {
+            return new ClientFactionMap.Listener() {
+                @Override
+                public void onChunk(ResourceKey<Level> dim, int x, int z) {
+                    safely(() -> refresh(dim, x >> 5, z >> 5, false));
+                }
+
+                @Override
+                public void onCleared() {
+                    safely(() -> refresh(null, 0, 0, true));
+                }
+            };
+        }
 
         @Override
         public void onClaimSet(ResourceKey<Level> dim, int x, int z, int colour) {

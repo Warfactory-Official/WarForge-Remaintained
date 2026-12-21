@@ -34,6 +34,7 @@ public final class PlayerSyncService {
 
         NETWORK.sendTo(WarClock.timeUpdate(), player);
         WarForgeMod.FACTIONS.mapSync.sendAll(player);
+        WarForgeMod.FACTIONS.factionMap.sendAll(player);
         ClaimMapView.send(player, new DimChunkPos(player.level().dimension(), player.blockPosition()), WarForgeConfig.CLAIM_MANAGER_RADIUS);
 
         NETWORK.sendTo(PacketSiegeCampProgressUpdate.clearPacket(), player);

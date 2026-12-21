@@ -11,6 +11,7 @@ import com.flansmod.warforge.common.network.PacketChunkPosVeinID;
 import com.flansmod.warforge.common.network.PacketClaimChunksData;
 import com.flansmod.warforge.common.network.PacketClaimCacheState;
 import com.flansmod.warforge.common.network.PacketClaimMapDelta;
+import com.flansmod.warforge.common.network.PacketFactionMapChunks;
 import com.flansmod.warforge.common.network.PacketClientNotification;
 import com.flansmod.warforge.common.network.PacketEffect;
 import com.flansmod.warforge.client.fx.EffectRegistry;
@@ -78,6 +79,7 @@ final class ClientPackets {
         ClientPacketRouter.register(PacketNamePlateChange.class, ClientPackets::namePlate);
         ClientPacketRouter.register(PacketSiegeCampProgressUpdate.class, ClientPackets::siegeProgress);
         ClientPacketRouter.register(PacketSyncConfig.class, ClientPackets::syncConfig);
+        ClientPacketRouter.register(PacketFactionMapChunks.class, (packet, player) -> ClientFactionMap.apply(packet));
         ClientPacketRouter.register(PacketTerrainColors.class, ClientPackets::terrainColors);
         ClientPacketRouter.register(PacketTimeUpdates.class, ClientPackets::timeUpdates);
         ClientPacketRouter.register(PacketVeinEntries.class, ClientPackets::veinEntries);

@@ -45,6 +45,7 @@ public final class MembershipService {
         faction.messageAll(t("member.joined", playerName(playerId), faction.getName()));
         FactionDisplay.refreshTabName(playerId);
         FactionTeams.sync(faction);
+        hub.factionMap.onMemberJoined(playerId);
     }
 
     void leave(Faction faction, UUID playerId) {
@@ -52,6 +53,7 @@ public final class MembershipService {
         hub.registry.unindexMember(playerId);
         FactionDisplay.refreshTabName(playerId);
         FactionTeams.sync(faction);
+        hub.factionMap.onMemberLeft(playerId);
     }
 
     /** Sets the leader (previous leader becomes officer) and announces it. */

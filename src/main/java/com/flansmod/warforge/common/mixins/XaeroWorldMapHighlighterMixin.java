@@ -1,6 +1,7 @@
 package com.flansmod.warforge.common.mixins;
 
 import com.flansmod.warforge.client.xaero.WorldMapClaimHighlighter;
+import com.flansmod.warforge.client.xaero.WorldMapFactionTerrainHighlighter;
 import com.flansmod.warforge.client.xaero.XaeroRefresh;
 import com.mojang.logging.LogUtils;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,6 +23,7 @@ public abstract class XaeroWorldMapHighlighterMixin {
     @Inject(method = "end", at = @At("HEAD"), require = 0)
     private void warforge$addClaimHighlighter(CallbackInfo ci) {
         try {
+            register(new WorldMapFactionTerrainHighlighter());
             register(new WorldMapClaimHighlighter());
             XaeroRefresh.listenForWorldMap();
         } catch (Throwable t) {

@@ -69,6 +69,8 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.flansmod.warforge.server.FactionMapStore;
+import net.minecraft.world.level.storage.LevelResource;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Random;
@@ -375,6 +377,11 @@ public class WarForgeMod {
             throw new IllegalStateException("Failed to load warforgefactions.dat", e);
         }
         LOGGER.info("Loaded warforgefactions.dat");
+        try {
+            FACTIONS.factionMap.load(MC_SERVER.getWorldPath(LevelResource.ROOT));
+        } catch (IOException | RuntimeException e) {
+            LOGGER.error("Failed to load {}; faction maps start empty", FactionMapStore.DIRECTORY, e);
+        }
     }
 
     @SubscribeEvent

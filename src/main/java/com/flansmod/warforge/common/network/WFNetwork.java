@@ -81,7 +81,8 @@ public final class WFNetwork {
             c2s(PacketRequestFobWarp.class, PacketRequestFobWarp::new, Bucket.ACTION, Exposure.OWN_FACTION),
             c2s(PacketFobManagerAction.class, PacketFobManagerAction::new, Bucket.ACTION, Exposure.OWN_FACTION),
             c2s(PacketRequestOperations.class, PacketRequestOperations::new, Bucket.QUERY, Exposure.OWN_FACTION),
-            s2c(PacketOperationsData.class, PacketOperationsData::new)
+            s2c(PacketOperationsData.class, PacketOperationsData::new),
+            s2c(PacketFactionMapChunks.class, PacketFactionMapChunks::new)
     );
 
     private static final Map<Class<?>, Entry<?>> BY_CLASS = new HashMap<>();

@@ -46,6 +46,30 @@ class WFNetworkCodecTest {
     }
 
     @Test
+    void factionMapChunksRoundTrip() {
+        try {
+            Class.forName(Level.class.getName());
+        } catch (ClassNotFoundException | LinkageError e) {
+            Assumptions.abort("Level not initializable without Bootstrap: " + e);
+        }
+        PacketFactionMapChunks out = new PacketFactionMapChunks();
+        byte[] pixels = new byte[PacketFactionMapChunks.PIXELS];
+        for (int i = 0; i < pixels.length; i++) {
+            pixels[i] = (byte) (i * 7);
+        }
+        out.chunks.add(new PacketFactionMapChunks.Chunk(-3, 12, pixels));
+        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+        out.encodeInto(buf);
+        PacketFactionMapChunks in = new PacketFactionMapChunks();
+        in.decodeInto(buf);
+        assertEquals(0, buf.readableBytes());
+        assertEquals(1, in.chunks.size());
+        assertEquals(-3, in.chunks.get(0).x());
+        assertEquals(12, in.chunks.get(0).z());
+        org.junit.jupiter.api.Assertions.assertArrayEquals(pixels, in.chunks.get(0).pixels());
+    }
+
+    @Test
     void claimMapDeltaRoundTrip() {
         // 1.20.1 Forge / 26.x: Level.<clinit> needs Bootstrap (FML loader absent) => ResourceKey<Level> unobtainable here.
         try {

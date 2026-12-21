@@ -77,6 +77,14 @@ Faction = Citadel + claimed chunks + members with roles + stats (notoriety, weal
 - All members offline => faction unsiegeable for `Offline Raid Protection Hours`; any login clears it.
 - Op override per faction: `/f offlineprotection`.
 
+## Shared Faction Map
+
+- Terrain sampled server-side (`WORLD_SURFACE` colour, vanilla map brightness) from loaded chunks within 4 chunks of each online member; stored per faction, pushed to online members only.
+- Shown as Xaero World Map + Minimap highlight and JourneyMap image overlay; beneath claim overlays.
+- Xaero/JM draw it over their own explored terrain too (no explored test).
+- Persisted `<world>/warforgefactionmap/<faction uuid>.dat`; deleted on disband. Chunk re-sampled when a member is near and last sample is older than 5 min.
+- Limits: 32768 chunks/faction; no client-reported data, no config keys.
+
 ## Keys
 
 | Key | Action |

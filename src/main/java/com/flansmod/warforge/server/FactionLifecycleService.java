@@ -287,6 +287,7 @@ public final class FactionLifecycleService {
         ArrayList<UUID> formerMembers = new ArrayList<>(faction.getMemberIds());
         faction.clearMembers();
         FactionTeams.dissolve(id, formerMembers);
+        hub.factionMap.onDisbanded(id, formerMembers);
         for (UUID member : formerMembers) {
             hub.registry.unindexMember(member);
             FactionDisplay.refreshTabName(member);

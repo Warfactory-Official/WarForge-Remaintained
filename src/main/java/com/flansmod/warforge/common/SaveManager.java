@@ -1,6 +1,7 @@
 package com.flansmod.warforge.common;
 
 import com.flansmod.warforge.compat.NbtFiles;
+import com.flansmod.warforge.server.FactionMapStore;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -20,7 +21,7 @@ public final class SaveManager {
     private static final String FILE = "warforgefactions.dat";
     private static final long STOP_TIMEOUT_SECONDS = 30;
 
-    private record Pending(CompoundTag tags, Path file, String event) {}
+    private record Pending(CompoundTag tags, Path file, String event, FactionMapStore.Flush map) {}
 
     private static final AtomicReference<Pending> PENDING = new AtomicReference<>();
     private static ExecutorService executor;
@@ -74,7 +75,7 @@ public final class SaveManager {
     private static Pending snapshot(String event) {
         CompoundTag tags = new CompoundTag();
         WarForgeMod.writeState(tags);
-        return new Pending(tags, file(), event);
+        return new Pending(tags, file(), event, WarForgeMod.FACTIONS.factionMap.drainDirty());
     }
 
     /** Queues a write; a snapshot still waiting is replaced by this newer one. */
@@ -119,6 +120,7 @@ public final class SaveManager {
             Files.copy(pending.file(), backup(pending.file()), StandardCopyOption.REPLACE_EXISTING);
         }
         write(pending.tags(), pending.file());
+        pending.map().write(pending.file().getParent());
         WarForgeMod.LOGGER.info("Saved {} on event {}", FILE, pending.event());
     }
 

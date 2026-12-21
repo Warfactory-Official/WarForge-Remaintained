@@ -12,6 +12,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @JourneyMapPlugin(apiVersion = IClientAPI.API_VERSION)
 public class WarForgeJourneyMapPlugin implements IClientPlugin {
 
+    private final FactionTerrainLayer terrain = new FactionTerrainLayer();
     private final ClaimMapLayer claims = new ClaimMapLayer();
     private final VeinMapLayer veins = new VeinMapLayer();
 
@@ -22,6 +23,7 @@ public class WarForgeJourneyMapPlugin implements IClientPlugin {
 
     @Override
     public void initialize(final IClientAPI jmClientApi) {
+        this.terrain.attach(jmClientApi);
         this.claims.attach(jmClientApi);
         this.veins.attach(jmClientApi);
     }

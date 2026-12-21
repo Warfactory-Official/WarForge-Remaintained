@@ -40,11 +40,13 @@ public class FactionStorage {
     public final SiegeService siegeService = new SiegeService(this);
     public final SiegeSync siegeSync = new SiegeSync(this);
     public final ClaimMapWorldSync mapSync = new ClaimMapWorldSync(this);
+    public final FactionMapStore factionMap = new FactionMapStore(this);
 
     public void update() {
         registry.update();
         combatLog.tick();
         mapSync.tick();
+        factionMap.tick();
         DynmapBridge.tick();
     }
 
