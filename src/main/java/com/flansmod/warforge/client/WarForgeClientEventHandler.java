@@ -25,6 +25,7 @@ import static com.flansmod.warforge.client.WarforgeIconButton.WARFORGE_BUTTON_SI
 
 public final class WarForgeClientEventHandler {
     private static final int BUTTON_TOP = 4;
+    private static final int BUTTON_GAP = 4;
     private static final int BUTTON_PITCH = 22;
     private static final double MOVE_CITADEL_REACH = 10.0d;
     private static final char FORMATTING_PREFIX = '\u00a7';
@@ -39,13 +40,27 @@ public final class WarForgeClientEventHandler {
         }
 
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) event.getScreen();
-        int x = screen.getGuiLeft() + screen.getXSize() + 4;
-        int top = screen.getGuiTop();
-        event.addListener(new WarforgeIconButton(x, top + BUTTON_TOP, 0, "warforge.client.button.territory_map", WarForgeClientEventHandler::openClaims));
-        event.addListener(new WarforgeIconButton(x, top + BUTTON_TOP + BUTTON_PITCH, WARFORGE_BUTTON_SIZE, "warforge.client.button.faction_members", WarForgeClientEventHandler::openMembers));
-        event.addListener(new WarforgeIconButton(x, top + BUTTON_TOP + BUTTON_PITCH * 2, WARFORGE_BUTTON_SIZE * 2, "warforge.client.button.faction_stats", WarForgeClientEventHandler::openFactionStats));
-        event.addListener(new WarforgeIconButton(x, top + BUTTON_TOP + BUTTON_PITCH * 3, WARFORGE_BUTTON_SIZE * 3, "warforge.client.button.move_citadel", WarForgeClientEventHandler::moveCitadel));
-        event.addListener(new WarforgeIconButton(x, top + BUTTON_TOP + BUTTON_PITCH * 4, WARFORGE_BUTTON_SIZE * 4, "warforge.client.button.operations", WarForgeClientEventHandler::openOperations));
+        boolean vertical = switch (ClientConfig.INVENTORY_BUTTONS_ANCHOR) {
+            case LEFT, RIGHT -> true;
+            case TOP, BOTTOM -> false;
+        };
+        int x = ClientConfig.INVENTORY_BUTTONS_OFFSET_X + switch (ClientConfig.INVENTORY_BUTTONS_ANCHOR) {
+            case LEFT -> screen.getGuiLeft() - BUTTON_GAP - WARFORGE_BUTTON_SIZE;
+            case RIGHT -> screen.getGuiLeft() + screen.getXSize() + BUTTON_GAP;
+            case TOP, BOTTOM -> screen.getGuiLeft() + BUTTON_TOP;
+        };
+        int y = ClientConfig.INVENTORY_BUTTONS_OFFSET_Y + switch (ClientConfig.INVENTORY_BUTTONS_ANCHOR) {
+            case LEFT, RIGHT -> screen.getGuiTop() + BUTTON_TOP;
+            case TOP -> screen.getGuiTop() - BUTTON_GAP - WARFORGE_BUTTON_SIZE;
+            case BOTTOM -> screen.getGuiTop() + screen.getYSize() + BUTTON_GAP;
+        };
+        int dx = vertical ? 0 : BUTTON_PITCH;
+        int dy = vertical ? BUTTON_PITCH : 0;
+        event.addListener(new WarforgeIconButton(x, y, 0, "warforge.client.button.territory_map", WarForgeClientEventHandler::openClaims));
+        event.addListener(new WarforgeIconButton(x + dx, y + dy, WARFORGE_BUTTON_SIZE, "warforge.client.button.faction_members", WarForgeClientEventHandler::openMembers));
+        event.addListener(new WarforgeIconButton(x + dx * 2, y + dy * 2, WARFORGE_BUTTON_SIZE * 2, "warforge.client.button.faction_stats", WarForgeClientEventHandler::openFactionStats));
+        event.addListener(new WarforgeIconButton(x + dx * 3, y + dy * 3, WARFORGE_BUTTON_SIZE * 3, "warforge.client.button.move_citadel", WarForgeClientEventHandler::moveCitadel));
+        event.addListener(new WarforgeIconButton(x + dx * 4, y + dy * 4, WARFORGE_BUTTON_SIZE * 4, "warforge.client.button.operations", WarForgeClientEventHandler::openOperations));
     }
 
     private static void openClaims() {

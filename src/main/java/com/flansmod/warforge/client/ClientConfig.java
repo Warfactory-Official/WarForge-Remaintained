@@ -20,6 +20,23 @@ public final class ClientConfig {
     public static ScreenPos POS_VEIN_INDICATOR = ScreenPos.TOP;
     public static ScreenPos POS_TOAST_INDICATOR = ScreenPos.TOP;
     public static ScreenPos POS_SIEGE = ScreenPos.TOP;
+    public static InventoryButtonAnchor INVENTORY_BUTTONS_ANCHOR = InventoryButtonAnchor.LEFT;
+    public static int INVENTORY_BUTTONS_OFFSET_X = 0;
+    public static int INVENTORY_BUTTONS_OFFSET_Y = 0;
+
+    /** Side of the inventory panel the Warforge buttons dock to; RIGHT sits under the potion-effect list. */
+    public enum InventoryButtonAnchor {
+        LEFT, RIGHT, TOP, BOTTOM;
+
+        public static InventoryButtonAnchor fromString(String name) {
+            for (InventoryButtonAnchor anchor : values()) {
+                if (anchor.name().equalsIgnoreCase(name)) {
+                    return anchor;
+                }
+            }
+            return LEFT;
+        }
+    }
 
     private static final ModConfigSpec.BooleanValue SHOW_OPPONENT_BORDERS_V;
     private static final ModConfigSpec.BooleanValue SHOW_ALLY_BORDERS_V;
@@ -34,6 +51,9 @@ public final class ClientConfig {
     private static final ModConfigSpec.ConfigValue<String> POS_TOAST_INDICATOR_V;
     private static final ModConfigSpec.ConfigValue<String> POS_VEIN_INDICATOR_V;
     private static final ModConfigSpec.IntValue BORDER_RENDER_DISTANCE_V;
+    private static final ModConfigSpec.ConfigValue<String> INVENTORY_BUTTONS_ANCHOR_V;
+    private static final ModConfigSpec.IntValue INVENTORY_BUTTONS_OFFSET_X_V;
+    private static final ModConfigSpec.IntValue INVENTORY_BUTTONS_OFFSET_Y_V;
 
     static {
         ModConfigSpec.Builder cfg = new ModConfigSpec.Builder();
@@ -50,6 +70,9 @@ public final class ClientConfig {
         POS_TOAST_INDICATOR_V = cfg.comment("Position of the toast indicator").define("Toast indicator position", "TOP");
         POS_VEIN_INDICATOR_V = cfg.comment("Position of the chunk vein indicator").define("Chunk vein indicator position", "TOP");
         BORDER_RENDER_DISTANCE_V = cfg.comment("Maximum distance in chunks from the camera at which claim borders are rendered. 0 (default) follows the client's render distance so borders never extend into unloaded terrain; a positive value overrides it.").defineInRange("Border Render Distance", BORDER_RENDER_DISTANCE, 0, 256);
+        INVENTORY_BUTTONS_ANCHOR_V = cfg.comment("Side of the inventory screen the Warforge buttons dock to: LEFT, RIGHT, TOP or BOTTOM. RIGHT overlaps the potion-effect list while effects are active.").define("Inventory buttons anchor", "LEFT");
+        INVENTORY_BUTTONS_OFFSET_X_V = cfg.comment("Extra horizontal offset in GUI pixels for the inventory buttons.").defineInRange("Inventory buttons offset X", 0, -4096, 4096);
+        INVENTORY_BUTTONS_OFFSET_Y_V = cfg.comment("Extra vertical offset in GUI pixels for the inventory buttons.").defineInRange("Inventory buttons offset Y", 0, -4096, 4096);
         SPEC = cfg.build();
     }
 
@@ -69,5 +92,8 @@ public final class ClientConfig {
         POS_TOAST_INDICATOR = ScreenPos.fromString(POS_TOAST_INDICATOR_V.get());
         POS_VEIN_INDICATOR = ScreenPos.fromString(POS_VEIN_INDICATOR_V.get());
         BORDER_RENDER_DISTANCE = BORDER_RENDER_DISTANCE_V.get();
+        INVENTORY_BUTTONS_ANCHOR = InventoryButtonAnchor.fromString(INVENTORY_BUTTONS_ANCHOR_V.get());
+        INVENTORY_BUTTONS_OFFSET_X = INVENTORY_BUTTONS_OFFSET_X_V.get();
+        INVENTORY_BUTTONS_OFFSET_Y = INVENTORY_BUTTONS_OFFSET_Y_V.get();
     }
 }
