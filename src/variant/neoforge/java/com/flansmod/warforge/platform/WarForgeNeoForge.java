@@ -4,6 +4,7 @@ import com.flansmod.warforge.Tags;
 import com.flansmod.warforge.client.ClientConfig;
 import com.flansmod.warforge.client.WarForgeClientInit;
 import com.flansmod.warforge.common.WarForgeConfig;
+import com.flansmod.warforge.api.modularui.UiThemeReloadListeners;
 import com.flansmod.warforge.common.WarForgeMod;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -20,6 +21,7 @@ public final class WarForgeNeoForge {
         new WarForgeMod(modBus);
         if (Platform.isClient()) {
             WarForgeClientInit.init(modBus);
+            UiThemeReloadListeners.register(modBus);
         }
     }
 }

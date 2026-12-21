@@ -8,10 +8,6 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -26,17 +22,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-// TODO: bus = Bus.MOD deprecated for removal in NeoForge 21.1; confirm replacement for the 26.x nodes.
-@EventBusSubscriber(modid = Tags.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class WarForgeUiThemeLoader {
     static final String FILE = "ui_theme.json";
 
     private WarForgeUiThemeLoader() {
-    }
-
-    @SubscribeEvent
-    static void onRegisterReloadListeners(RegisterClientReloadListenersEvent event) {
-        event.registerReloadListener(new Reload());
     }
 
     static List<Field> colourFields() {
@@ -90,7 +79,7 @@ public final class WarForgeUiThemeLoader {
         }
     }
 
-    private static final class Reload extends SimplePreparableReloadListener<Map<String, Integer>> {
+    static final class Reload extends SimplePreparableReloadListener<Map<String, Integer>> {
         @Override
         protected Map<String, Integer> prepare(ResourceManager manager, ProfilerFiller profiler) {
             Resource resource = manager.getResource(Ids.of(Tags.MODID, FILE))
