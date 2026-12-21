@@ -10,7 +10,7 @@ class CrossElement extends WFUiElement {
         int x = (int) getPositionX();
         int y = (int) getPositionY();
         for (int[] p : PIXELS) {
-            graphics.fill(x + p[0], y + p[1], x + p[0] + 1, y + p[1] + 1, 0xFFFFFFFF);
+            graphics.fill(x + p[0], y + p[1], x + p[0] + 1, y + p[1] + 1, 0xFF000000 | WarForgeUiTheme.TEXT_PRIMARY);
         }
     }
 }

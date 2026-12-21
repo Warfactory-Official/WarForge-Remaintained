@@ -1,6 +1,5 @@
 package com.flansmod.warforge.api.modularui;
 
-import com.lowdragmc.lowdraglib2.gui.texture.ColorBorderTexture;
 import com.lowdragmc.lowdraglib2.gui.texture.ColorRectTexture;
 import com.lowdragmc.lowdraglib2.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib2.gui.texture.ItemStackTexture;
@@ -24,9 +23,6 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.ItemStack;
 
-import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
-import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
-
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -39,36 +35,42 @@ import java.util.function.Supplier;
  * </ul>
  */
 public final class WarForgeUiTheme {
-    public static final int HEADER_FILL = 0xFF171B1F;
-    public static final int HEADER_BORDER = 0xFF0D1013;
-    public static final int SECTION_FILL = 0xEE20262B;
-    public static final int SECTION_BORDER = 0xEE11161A;
-    public static final int INSET_FILL = 0xFF262D33;
-    public static final int ROW_FILL = 0xFF232A30;
-    public static final int BUTTON_HIGHLIGHT_FILL = 0xFF242B31;
-    public static final int BUTTON_DISABLED_FILL = 0xFF1B2024;
-    public static final int MAP_BACKDROP_FILL = 0xFF161B20;
-    public static final int TEXT_PRIMARY = 0xFFFFFF;
-    public static final int TEXT_SECONDARY = 0xC7CCD1;
-    public static final int TEXT_MUTED = 0xB8BDC3;
-    public static final int TEXT_DISABLED = 0x8A8A8A;
-    public static final int TEXT_SUCCESS = 0x55FF55;
-    public static final int TEXT_WARNING = 0xFFE19A;
-    public static final int TEXT_DANGER = 0xFFEAEA;
-    public static final int TEXT_HINT = 0xD6DBE0;
-    public static final int TEXT_LEADER_ACTION = 0xFFCC88;
-    public static final int TEXT_DIM = 0xBBBBBB;
-    public static final int TEXT_OFFLINE = 0xAAAAAA;
-    public static final int TEXT_PENDING = 0xFFAA00;
-    public static final int TEXT_BAD = 0xFF5555;
-    public static final int UPGRADE_STRIPE = 0x9F7A34;
-    public static final int UPGRADE_BEFORE = 0x6CB6FF;
-    public static final int UPGRADE_AFTER = 0x8BFFB0;
-    public static final int TEXT_INFO = 0xD5D9DE;
-    public static final int DANGER_FILL = 0xFF7A2D2D;
-    public static final int DANGER_HOVER_FILL = 0xFF944040;
-    public static final int NO_FACTION_STRIPE = 0x4A4A4A;
+    // Loaded by WarForgeUiThemeLoader; 0 before first client reload.
+    public static int PANEL_FILL;
+    public static int PANEL_BORDER;
+    public static int BEVEL_LIGHT;
+    public static int ACCENT;
+    public static int HEADER_FILL;
+    public static int HEADER_BORDER;
+    public static int SECTION_FILL;
+    public static int SECTION_BORDER;
+    public static int INSET_FILL;
+    public static int ROW_FILL;
+    public static int BUTTON_HIGHLIGHT_FILL;
+    public static int BUTTON_DISABLED_FILL;
+    public static int MAP_BACKDROP_FILL;
+    public static int TEXT_PRIMARY;
+    public static int TEXT_SECONDARY;
+    public static int TEXT_MUTED;
+    public static int TEXT_DISABLED;
+    public static int TEXT_SUCCESS;
+    public static int TEXT_WARNING;
+    public static int TEXT_DANGER;
+    public static int TEXT_HINT;
+    public static int TEXT_LEADER_ACTION;
+    public static int TEXT_DIM;
+    public static int TEXT_OFFLINE;
+    public static int TEXT_PENDING;
+    public static int TEXT_BAD;
+    public static int UPGRADE_STRIPE;
+    public static int UPGRADE_BEFORE;
+    public static int UPGRADE_AFTER;
+    public static int TEXT_INFO;
+    public static int DANGER_FILL;
+    public static int DANGER_HOVER_FILL;
+    public static int NO_FACTION_STRIPE;
 
+    public static final int PLATE_CUT = 3;
     public static final int CONTENT_LEFT = 12;
     public static final int HEADER_HEIGHT = 40;
     public static final int HEADER_Y = 12;
@@ -79,8 +81,6 @@ public final class WarForgeUiTheme {
     public static final int BUTTON_HEIGHT = 18;
     public static final float TITLE_FONT_SIZE = 9f * 1.15f;
 
-    private static final Long2ObjectMap<IGuiTexture> BORDERED_FILLS = new Long2ObjectOpenHashMap<>();
-
     private WarForgeUiTheme() {
     }
 
@@ -88,25 +88,28 @@ public final class WarForgeUiTheme {
         return new ColorRectTexture(argb);
     }
 
-    public static IGuiTexture borderedFill(int fill, int border) {
-        return BORDERED_FILLS.computeIfAbsent(((long) fill << 32) | (border & 0xFFFFFFFFL),
-                key -> IGuiTexture.group(new ColorRectTexture(fill), new ColorBorderTexture(-1, border)));
+    public static IGuiTexture plate(int fill, int edge) {
+        return new PlateTexture(fill, edge, edge);
+    }
+
+    public static IGuiTexture outlinedPlate(int fill) {
+        return new PlateTexture(fill, ACCENT, HEADER_BORDER);
     }
 
     public static IGuiTexture headerBackdrop() {
-        return borderedFill(HEADER_FILL, HEADER_BORDER);
+        return plate(HEADER_FILL, HEADER_BORDER);
     }
 
     public static IGuiTexture sectionBackdrop() {
-        return borderedFill(SECTION_FILL, SECTION_BORDER);
+        return plate(SECTION_FILL, SECTION_BORDER);
     }
 
     public static IGuiTexture insetBackdrop() {
-        return borderedFill(INSET_FILL, SECTION_BORDER);
+        return plate(INSET_FILL, SECTION_BORDER);
     }
 
     public static IGuiTexture insetBackdrop(int fill) {
-        return borderedFill(fill, SECTION_BORDER);
+        return plate(fill, SECTION_BORDER);
     }
 
     public static UIElement screenRoot() {
@@ -128,7 +131,11 @@ public final class WarForgeUiTheme {
     }
 
     private static UIElement backdrop(boolean client) {
-        return client ? new VanillaPanelElement() : new UIElement();
+        UIElement backdrop = new UIElement();
+        if (client) {
+            backdrop.style(s -> s.background(plate(PANEL_FILL, PANEL_BORDER)));
+        }
+        return backdrop;
     }
 
     public static <T extends UIElement> T place(UIElement parent, T child, float x, float y, float width, float height) {
@@ -370,16 +377,15 @@ public final class WarForgeUiTheme {
     public static Button actionButton(String label, int width, boolean enabled) {
         Button button = button(label, width, BUTTON_HEIGHT, enabled ? TEXT_PRIMARY : TEXT_DISABLED);
         if (enabled) {
-            return skin(button, borderedFill(HEADER_FILL, HEADER_BORDER), borderedFill(BUTTON_HIGHLIGHT_FILL, HEADER_BORDER));
+            return skin(button, plate(HEADER_FILL, HEADER_BORDER), outlinedPlate(BUTTON_HIGHLIGHT_FILL));
         }
-        IGuiTexture disabled = borderedFill(BUTTON_DISABLED_FILL, HEADER_BORDER);
+        IGuiTexture disabled = plate(BUTTON_DISABLED_FILL, HEADER_BORDER);
         return skin(button, disabled, disabled);
     }
 
     public static Button tabButton(String label, int width, boolean selected, Runnable action) {
-        Button button = button(label, width, BUTTON_HEIGHT, selected ? TEXT_PRIMARY : 0xCCCCCC);
-        skin(button, borderedFill(selected ? BUTTON_HIGHLIGHT_FILL : HEADER_FILL, HEADER_BORDER),
-                borderedFill(BUTTON_HIGHLIGHT_FILL, HEADER_BORDER));
+        Button button = button(label, width, BUTTON_HEIGHT, selected ? TEXT_PRIMARY : TEXT_MUTED);
+        skin(button, plate(selected ? ACCENT : HEADER_FILL, HEADER_BORDER), outlinedPlate(BUTTON_HIGHLIGHT_FILL));
         if (action != null) {
             button.setOnClick(event -> action.run());
         }
@@ -388,7 +394,7 @@ public final class WarForgeUiTheme {
 
     public static Button dangerButton(String label, int width, int height, Runnable action) {
         Button button = button(label, width, height, TEXT_DANGER);
-        skin(button, borderedFill(DANGER_FILL, HEADER_BORDER), borderedFill(DANGER_HOVER_FILL, HEADER_BORDER));
+        skin(button, plate(DANGER_FILL, HEADER_BORDER), outlinedPlate(DANGER_HOVER_FILL));
         if (height < 14) {
             button.layout(l -> l.paddingAll(0));
             button.text.layout(l -> l.marginHorizontal(0));
@@ -402,13 +408,6 @@ public final class WarForgeUiTheme {
 
     public static Button dangerButton(String label, int width, Runnable action) {
         return dangerButton(label, width, BUTTON_HEIGHT, action);
-    }
-
-    public static Button vanillaButton(String label, int width, int height) {
-        Button button = button(label, width, height, TEXT_PRIMARY);
-        return skin(button,
-                IGuiTexture.group(new ColorRectTexture(0xFF6F6F6F), new ColorBorderTexture(-1, 0xFF000000)),
-                IGuiTexture.group(new ColorRectTexture(0xFF8C8C8C), new ColorBorderTexture(-1, 0xFFFFFFFF)));
     }
 
     public static Button closeButton(UIElement panel, int panelWidth, boolean client) {

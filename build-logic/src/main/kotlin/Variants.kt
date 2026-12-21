@@ -37,6 +37,9 @@ fun Project.applyVariants() {
             resources.srcDir(rootProject.file("src/variant/$folder/resources"))
         }
     }
+    extensions.getByType<SourceSetContainer>().named("test") {
+        folders.forEach { folder -> java.srcDir(rootProject.file("src/variant/$folder/test/java")) }
+    }
 }
 
 private fun Project.renamedForForge(folder: String) =

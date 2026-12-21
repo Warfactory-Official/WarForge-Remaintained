@@ -208,13 +208,13 @@ public final class BlockUis {
             }
 
             int actionsX = CONTENT_LEFT + 3 * SLOT_SIZE + 12;
-            Button info = vanillaButton(tr("warforge.ui.info"), 100, 20);
+            Button info = actionButton(tr("warforge.ui.info"), 100, true);
             info.setOnServerClick(event -> onServer(holder, sp -> BlockUiActions.showFactionInfo(sp, claim.getFaction())));
             place(panel, info, actionsX, CLAIM_GRID_Y + 2, 100, 20);
-            Button unclaim = vanillaButton(tr("warforge.ui.unclaim"), 100, 20);
+            Button unclaim = actionButton(tr("warforge.ui.unclaim"), 100, true);
             unclaim.setOnServerClick(event -> onServer(holder, sp -> BlockUiActions.unclaim(sp, claim.getClaimPos())));
             place(panel, unclaim, actionsX, CLAIM_GRID_Y + 26, 100, 20);
-            Button moveCitadel = vanillaButton(tr("warforge.ui.move_citadel"), 100, 20);
+            Button moveCitadel = actionButton(tr("warforge.ui.move_citadel"), 100, true);
             moveCitadel.setOnServerClick(event -> onServer(holder, BlockUiActions::moveCitadel));
             place(panel, moveCitadel, actionsX, CLAIM_GRID_Y + 50, 100, 20);
         }

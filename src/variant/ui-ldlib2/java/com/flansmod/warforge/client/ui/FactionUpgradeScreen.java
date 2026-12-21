@@ -152,15 +152,15 @@ public final class FactionUpgradeScreen {
         int nameWidth = Math.max(110, countLeft - nameLeft - 8);
 
         row.addChild(itemIcon(stack, 20));
-        Label name = shadowText(displayName, 0xFFFFFF, false);
+        Label name = shadowText(displayName, TEXT_PRIMARY, false);
         name.layout(l -> l.width(nameWidth).marginLeft(nameLeft - 5 - 20).flexShrink(0));
         row.addChild(name);
-        Label amount = shadowText(has + "/" + count, has >= count ? 0x55FF55 : TEXT_BAD, false);
+        Label amount = shadowText(has + "/" + count, has >= count ? TEXT_SUCCESS : TEXT_BAD, false);
         amount.textStyle(t -> t.fontSize(9f * 1.5f));
         amount.layout(l -> l.positionType(TaffyPosition.ABSOLUTE).left(countLeft).top(8).width(50).height(14));
         row.addChild(amount);
         if (has >= count) {
-            Label check = shadowText("✔", 0x55FF55, true);
+            Label check = shadowText("✔", TEXT_SUCCESS, true);
             check.layout(l -> l.positionType(TaffyPosition.ABSOLUTE).left(rowWidth - 20).top(10).width(10).height(10));
             row.addChild(check);
         }
@@ -184,7 +184,7 @@ public final class FactionUpgradeScreen {
         UIElement claims = deltaCard(tr("warforge.ui.claims"),
                 String.valueOf(ClientUpgradeTable.getClaimLimitForLevel(level)),
                 String.valueOf(ClientUpgradeTable.getClaimLimitForLevel(level + 1)),
-                TEXT_BAD, 0x55FF55);
+                TEXT_BAD, TEXT_SUCCESS);
         claims.layout(l -> l.marginRight(1));
         UIElement insurance = deltaCard(tr("warforge.ui.insurance"),
                 String.valueOf(ClientUpgradeTable.getInsuranceSlotsForLevel(level)),
@@ -228,7 +228,7 @@ public final class FactionUpgradeScreen {
         root.addChild(panel);
         place(panel, box(width, height, headerBackdrop()), 0, 0, width, height);
         place(panel, box(6, height, fill((0xFF000000 | UPGRADE_STRIPE))), 0, 0, 6, height);
-        place(panel, shadowText(tr("warforge.ui.your_citadel_is_at_its_max_level"), 0xFFFFFF, false), 16, 16, width - 24, 16);
+        place(panel, shadowText(tr("warforge.ui.your_citadel_is_at_its_max_level"), TEXT_PRIMARY, false), 16, 16, width - 24, 16);
         place(panel, text(tr("warforge.ui.s_level_d", data.factionName, data.level), color), 16, 30, width - 24, 9);
         place(panel, actionButton(tr("warforge.ui.close"), 96, () -> ClientCompat.setScreen(null)), 16, 52, 96, BUTTON_HEIGHT);
         show(root, mc);
