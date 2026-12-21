@@ -46,6 +46,7 @@ public final class WarForgeUiTheme {
     public static int SECTION_BORDER;
     public static int INSET_FILL;
     public static int ROW_FILL;
+    public static int BUTTON_FILL;
     public static int BUTTON_HIGHLIGHT_FILL;
     public static int BUTTON_DISABLED_FILL;
     public static int MAP_BACKDROP_FILL;
@@ -92,8 +93,12 @@ public final class WarForgeUiTheme {
         return new PlateTexture(fill, edge, edge);
     }
 
+    public static IGuiTexture buttonPlate(int fill, int ring) {
+        return new PlateTexture(fill, ring, HEADER_BORDER, true);
+    }
+
     public static IGuiTexture outlinedPlate(int fill) {
-        return new PlateTexture(fill, ACCENT, HEADER_BORDER);
+        return buttonPlate(fill, ACCENT);
     }
 
     public static IGuiTexture headerBackdrop() {
@@ -357,9 +362,20 @@ public final class WarForgeUiTheme {
         return button;
     }
 
-    private static Button skin(Button button, IGuiTexture base, IGuiTexture hover) {
-        button.buttonStyle(s -> s.baseTexture(base).hoverTexture(hover).pressedTexture(hover));
+    private static Button skin(Button button, IGuiTexture base, IGuiTexture hover, IGuiTexture pressed) {
+        button.buttonStyle(s -> s.baseTexture(base).hoverTexture(hover).pressedTexture(pressed));
         return button;
+    }
+
+    private static Button skin(Button button, int fill, int hoverFill) {
+        return skin(button, buttonPlate(fill, HEADER_BORDER), outlinedPlate(hoverFill), outlinedPlate(darken(hoverFill)));
+    }
+
+    private static int darken(int argb) {
+        int r = (argb >> 16 & 0xFF) * 82 / 100;
+        int g = (argb >> 8 & 0xFF) * 82 / 100;
+        int b = (argb & 0xFF) * 82 / 100;
+        return argb & 0xFF000000 | r << 16 | g << 8 | b;
     }
 
     public static Button actionButton(String label, int width, boolean enabled, Runnable action) {
@@ -377,15 +393,15 @@ public final class WarForgeUiTheme {
     public static Button actionButton(String label, int width, boolean enabled) {
         Button button = button(label, width, BUTTON_HEIGHT, enabled ? TEXT_PRIMARY : TEXT_DISABLED);
         if (enabled) {
-            return skin(button, plate(HEADER_FILL, HEADER_BORDER), outlinedPlate(BUTTON_HIGHLIGHT_FILL));
+            return skin(button, BUTTON_FILL, BUTTON_HIGHLIGHT_FILL);
         }
         IGuiTexture disabled = plate(BUTTON_DISABLED_FILL, HEADER_BORDER);
-        return skin(button, disabled, disabled);
+        return skin(button, disabled, disabled, disabled);
     }
 
     public static Button tabButton(String label, int width, boolean selected, Runnable action) {
         Button button = button(label, width, BUTTON_HEIGHT, selected ? TEXT_PRIMARY : TEXT_MUTED);
-        skin(button, plate(selected ? ACCENT : HEADER_FILL, HEADER_BORDER), outlinedPlate(BUTTON_HIGHLIGHT_FILL));
+        skin(button, selected ? ACCENT : BUTTON_FILL, BUTTON_HIGHLIGHT_FILL);
         if (action != null) {
             button.setOnClick(event -> action.run());
         }
@@ -394,7 +410,7 @@ public final class WarForgeUiTheme {
 
     public static Button dangerButton(String label, int width, int height, Runnable action) {
         Button button = button(label, width, height, TEXT_DANGER);
-        skin(button, plate(DANGER_FILL, HEADER_BORDER), outlinedPlate(DANGER_HOVER_FILL));
+        skin(button, DANGER_FILL, DANGER_HOVER_FILL);
         if (height < 14) {
             button.layout(l -> l.paddingAll(0));
             button.text.layout(l -> l.marginHorizontal(0));
