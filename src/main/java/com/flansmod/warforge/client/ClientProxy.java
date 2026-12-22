@@ -14,7 +14,7 @@ import org.lwjgl.glfw.GLFW;
 public class ClientProxy extends CommonProxy {
     public static final ChunkVeinCache CHUNK_VEIN_CACHE = new ChunkVeinCache();
 
-    public static final KeyMapping FACTION_CHAT_KEY = KeyMaps.create("key.factionchat.desc", GLFW.GLFW_KEY_Y, "key.warforge.factionchat");
+    public static final KeyMapping FACTION_CHAT_KEY = KeyMaps.create("key.factionchat.desc", GLFW.GLFW_KEY_UNKNOWN, "key.warforge.factionchat");
 
     public void clientSetup(FMLClientSetupEvent event) {
         ClientTickHandler clientTickHandler = new ClientTickHandler();

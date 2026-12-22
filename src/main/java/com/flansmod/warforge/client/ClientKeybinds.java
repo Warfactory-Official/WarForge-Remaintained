@@ -17,9 +17,9 @@ import org.lwjgl.glfw.GLFW;
 public final class ClientKeybinds {
     private static final String CATEGORY = "key.warforge.category";
 
-    public static final KeyMapping TOGGLE_BORDERS = KeyMaps.create("key.warforge.showborders", GLFW.GLFW_KEY_B, CATEGORY);
-    public static final KeyMapping CLAIM_MANAGER = KeyMaps.create("key.warforge.claimmanager", GLFW.GLFW_KEY_M, CATEGORY);
-    public static final KeyMapping TOGGLE_VEIN_OVERLAY = KeyMaps.create("key.warforge.toggleveinoverlay", GLFW.GLFW_KEY_O, CATEGORY);
+    public static final KeyMapping TOGGLE_BORDERS = KeyMaps.create("key.warforge.showborders", GLFW.GLFW_KEY_UNKNOWN, CATEGORY);
+    public static final KeyMapping CLAIM_MANAGER = KeyMaps.create("key.warforge.claimmanager", GLFW.GLFW_KEY_UNKNOWN, CATEGORY);
+    public static final KeyMapping TOGGLE_VEIN_OVERLAY = KeyMaps.create("key.warforge.toggleveinoverlay", GLFW.GLFW_KEY_UNKNOWN, CATEGORY);
 
     private ClientKeybinds() {
     }
