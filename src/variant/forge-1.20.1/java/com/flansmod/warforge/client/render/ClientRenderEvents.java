@@ -1,11 +1,13 @@
 package com.flansmod.warforge.client.render;
 
+import com.flansmod.warforge.client.util.ScreenSpaceUtil;
 import com.flansmod.warforge.client.PlayerNametagCache;
 import com.flansmod.warforge.client.util.FullColorNameplate;
 import com.flansmod.warforge.platform.Platform;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
 import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.client.event.RenderNameTagEvent;
@@ -32,6 +34,9 @@ public final class ClientRenderEvents {
     }
 
     public static void onHud(HudHandler handler) {
+        // Next bar's title = 9 px above its bar.
+        Platform.gameBus().addListener((CustomizeGuiOverlayEvent.BossEventProgress event) ->
+                ScreenSpaceUtil.reserveTop(event.getY() + event.getIncrement() - 9));
         Platform.gameBus().addListener((RenderGuiEvent.Post event) -> {
             if (FlashbackReplay.hidesHud()) {
                 return;

@@ -1,5 +1,6 @@
 package com.flansmod.warforge.client.render;
 
+import com.flansmod.warforge.client.util.ScreenSpaceUtil;
 import com.flansmod.warforge.api.client.NameplatePolicy;
 import com.flansmod.warforge.api.client.WarforgeClientApi;
 import com.flansmod.warforge.Tags;
@@ -13,6 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
@@ -42,6 +44,9 @@ public final class ClientRenderEvents {
     }
 
     public static void onHud(HudHandler handler) {
+        // Next bar's title = 9 px above its bar.
+        Platform.gameBus().addListener((CustomizeGuiOverlayEvent.BossEventProgress event) ->
+                ScreenSpaceUtil.reserveTop(event.getY() + event.getIncrement() - 9));
         Platform.gameBus().addListener((RenderGuiEvent.Post event) -> {
             if (FlashbackReplay.hidesHud()) {
                 return;

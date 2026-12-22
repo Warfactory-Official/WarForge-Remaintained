@@ -8,6 +8,7 @@ public final class ScreenSpaceUtil {
     private static int screenWidth;
     private static int screenHeight;
     private static int topLeftOffset, topRightOffset, topOffset;
+    private static int reservedTop;
     private static int bottomLeftOffset, bottomRightOffset, bottomOffset;
 
     private ScreenSpaceUtil() {
@@ -28,6 +29,13 @@ public final class ScreenSpaceUtil {
     public static void resetOffsets() {
         var window = Minecraft.getInstance().getWindow();
         resetOffsets(window.getGuiScaledWidth(), window.getGuiScaledHeight());
+        topOffset = reservedTop;
+        reservedTop = 0;
+    }
+
+    /** Boss bars end at {@code bottom} this frame; the TOP column starts there. */
+    public static void reserveTop(int bottom) {
+        reservedTop = Math.max(reservedTop, bottom);
     }
 
     public static void resetOffsets(int width, int height) {
