@@ -45,7 +45,8 @@ public class PacketClaimChunkAction extends PacketBase {
 
     @Override
     public void handleServerSide(ServerPlayer playerEntity) {
-        switch (action) {
+        // refusals below describe the chunk's surroundings
+        switch (ChunkRange.allows(playerEntity, chunk) ? action : -1) {
             case ACTION_CLAIM:
                 WarForgeMod.FACTIONS.requestClaimChunkNoTile(playerEntity, chunk);
                 break;

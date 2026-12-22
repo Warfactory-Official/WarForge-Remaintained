@@ -206,7 +206,7 @@ public class Faction {
         loggedInToday = false;
     }
 
-    public FactionDisplayInfo createInfo() {
+    public FactionDisplayInfo createInfo(UUID viewerId) {
         FactionDisplayInfo info = new FactionDisplayInfo();
         info.factionId = uuid;
         info.factionName = name;
@@ -221,7 +221,7 @@ public class Faction {
         info.totalRank = WarForgeMod.LEADERBOARD.GetOneIndexedRankOf(this, FactionStat.TOTAL);
 
         info.mNumClaims = claims.size();
-        info.mCitadelPos = citadelPos;
+        info.mCitadelPos = viewerId != null && isPlayerInFaction(viewerId) ? citadelPos : DimBlockPos.ZERO;
 
         for (HashMap.Entry<UUID, PlayerData> entry : members.entrySet()) {
             if (entry.getValue().role == Role.LEADER)

@@ -47,7 +47,7 @@ public class PacketRequestFactionInfo extends PacketBase
 		if(faction != null)
 		{
 			PacketFactionInfo packet = new PacketFactionInfo();
-			packet.info = faction.createInfo();
+			packet.info = faction.createInfo(playerEntity.getUUID());
 			WarForgeMod.NETWORK.sendTo(packet, playerEntity);
 		}
 		else

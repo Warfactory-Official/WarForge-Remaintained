@@ -154,7 +154,7 @@ public class FactionStatsGuiFactory extends AbstractUIFactory<FactionStatsGuiDat
             return data;
         }
 
-        FactionDisplayInfo info = faction.createInfo();
+        FactionDisplayInfo info = faction.createInfo(player.getUUID());
         data.hasFaction = true;
         data.factionId = faction.uuid;
         data.factionName = info.factionName;

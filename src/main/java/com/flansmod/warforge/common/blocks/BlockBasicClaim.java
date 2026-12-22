@@ -142,7 +142,7 @@ public class BlockBasicClaim extends MultiBlockColumn implements EntityBlock, IM
                 Faction citadelFaction = FACTIONS.getFaction(claimTE.factionUUID);
                 if (citadelFaction != null) {
                     PacketFactionInfo packet = new PacketFactionInfo();
-                    packet.info = citadelFaction.createInfo();
+                    packet.info = citadelFaction.createInfo(player.getUUID());
                     WarForgeMod.NETWORK.sendTo(packet, (ServerPlayer) player);
                 } else {
                     player.sendSystemMessage(Component.literal("This claim has no faction."));

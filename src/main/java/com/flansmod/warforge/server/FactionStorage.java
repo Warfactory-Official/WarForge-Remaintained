@@ -8,6 +8,7 @@ import com.flansmod.warforge.common.WarForgeMod;
 import com.flansmod.warforge.common.blocks.*;
 import com.flansmod.warforge.common.effect.EffectDisband;
 import com.flansmod.warforge.common.effect.EffectUpgrade;
+import com.flansmod.warforge.common.network.ChunkRange;
 import com.flansmod.warforge.common.network.*;
 import com.flansmod.warforge.common.util.DimBlockPos;
 import com.flansmod.warforge.common.util.DimChunkPos;
@@ -2848,9 +2849,7 @@ public class FactionStorage {
     public PacketClaimChunksData createClaimChunksData(ServerPlayer player, DimChunkPos center, int radius, boolean outlineOnly) {
         int maxRadius = outlineOnly ? WarForgeConfig.BORDER_SYNC_MAX_RADIUS : WarForgeConfig.CLAIM_MANAGER_RADIUS;
         int clampedRadius = Math.max(1, Math.min(radius, maxRadius));
-        if (!center.dim.equals(player.level().dimension())) {
-            center = new DimChunkPos(player.level().dimension(), player.blockPosition());
-        }
+        center = ChunkRange.clamp(player, center);
 
         Faction faction = getFactionOfPlayer(player.getUUID());
         boolean canManage = faction != null && (isOp(player) || faction.isPlayerRoleInFaction(player.getUUID(), Role.OFFICER));
@@ -2972,10 +2971,7 @@ public class FactionStorage {
     public void sendTerrainColors(ServerPlayer player, DimChunkPos center, int radius) {
         if (center == null) return;
         radius = Math.max(1, Math.min(radius, WarForgeConfig.CLAIM_MANAGER_RADIUS));
-        // Match the claim-data constraint: only the player's current dimension.
-        if (!center.dim.equals(player.level().dimension())) {
-            center = new DimChunkPos(player.level().dimension(), player.blockPosition());
-        }
+        center = ChunkRange.clamp(player, center);
         ServerLevel world = MC_SERVER.getLevel(center.dim);
         if (world == null) return;
 
