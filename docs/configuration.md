@@ -30,7 +30,7 @@
 ```toml
 [Claims]
 	"Claim Manager Radius" = 4
-	"Whole World Claim Map" = true
+	"Whole World Claim Map" = false
 	"Claim Dimension Whitelist" = ["minecraft:overworld"]
 
 [Sieges]
@@ -59,7 +59,7 @@
 | `FOB Vehicle Ticket Cost` | `[]` | `"namespace:entity_type=extraCost"` |
 | `Minimum Distance Between Opposing Factions` | 1 | Chunks; allies exempt; 0 disables |
 | `Claim Manager Radius` | 4 | 1..12 |
-| `Whole World Claim Map` | true | true: JourneyMap/Xaero show owner colour of every claim; false: only nearby and previously seen |
+| `Whole World Claim Map` | false | true: JourneyMap/Xaero show owner colour of every claim; false: only nearby and previously seen |
 | `Island Collector Slot Count` | 100 | Pull-only slots |
 | `Enable Offline Raid Protection` / `Offline Raid Protection Hours` | true / 24 | |
 | `Enable New Faction Siege Grace` / `New Faction Siege Grace Hours` | true / 24 | Attacking forfeits grace |

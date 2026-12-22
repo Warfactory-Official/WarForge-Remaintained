@@ -1,7 +1,8 @@
 # Changelog
 
-## 2.5.0
+## 2.6.0
 
+- `Whole World Claim Map` defaults to false. Existing configs keep their value.
 - Shared faction map: terrain explored by members, on JourneyMap and Xaero.
 - Create Big Cannons: explosions, block edits and fluid fire respect claim protection.
 - WF Chat: faction and ally channels. Optional dep `wfchat`.

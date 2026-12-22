@@ -81,7 +81,7 @@ public class WarForgeConfig {
     public static int FOB_CLAIM_EXCLUSION_RADIUS = 1;
     public static int MIN_DISTANCE_BETWEEN_FACTIONS = 1;
     public static int CLAIM_MANAGER_RADIUS = 4;
-    public static boolean CLAIM_MAP_WHOLE_WORLD = true;
+    public static boolean CLAIM_MAP_WHOLE_WORLD = false;
     public static boolean DYNMAP_ENABLED = true;
     public static boolean FTB_LOCK_PARTY_CREATION = true;
     public static String DYNMAP_LAYER_LABEL = "Factions";
