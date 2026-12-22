@@ -1,9 +1,17 @@
 # Changelog
 
-## 2.4.3
+## 2.5.0
 
+- Shared faction map: terrain explored by members, on JourneyMap and Xaero.
+- Create Big Cannons: explosions, block edits and fluid fire respect claim protection.
+- WF Chat: faction and ally channels. Optional dep `wfchat`.
+- `/f fob establish|warp`.
+- Bundled flags ship again.
 - Inventory buttons: configurable anchor (LEFT default, RIGHT, TOP, BOTTOM) and offsets in the client config; LEFT no longer sits under the potion-effect list.
 - TOP-anchored HUD (siege, area, vein) starts below boss bars.
 - 1.20.1/1.21.1: claim borders no longer visible through terrain under Sodium.
-- FTB Teams/FTB Quests: faction = FTB party team (same UUID); membership, leader, name, colour mirrored. Optional dep `ftbteams`.
 - Flashback: WarForge server logic inert on the replay server (replay crash, erased borders). Recordings store full claim state per snapshot: borders correct on open, after seeks, and away from the recorded player (needs `Whole World Claim Map`). Older recordings lack it.
+
+## 2.4.3
+
+- FTB Teams/FTB Quests: faction = FTB party team (same UUID); membership, leader, name, colour mirrored. Optional dep `ftbteams`.

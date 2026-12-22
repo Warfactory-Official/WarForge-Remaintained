@@ -5,7 +5,7 @@
 id = "warforge"
 name = "WarForge Factions Remaintained"
 group = "com.flansmod.warforge"
-version = "2.4.3"
+version = "2.5.0"
 archives_base_name = "warforge-remaintained"
 authors = "Flan, MrNorwood, EightXOR8, Movblock"
 description = "Unofficial continuation of the WarForge factions mod, with new features and systems."
