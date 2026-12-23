@@ -9,7 +9,7 @@ version = "2.6.0"
 archives_base_name = "warforge-remaintained"
 authors = "Flan, MrNorwood, EightXOR8, Movblock"
 description = "Unofficial continuation of the WarForge factions mod, with new features and systems."
-publish_modrinth_project = "oKqJzTkl"
+publish_modrinth_project = "2oTs5GKQ"
 publish_curseforge_project = "1340172"
 publish_optional = "journeymap,xaeros-world-map,xaeros-minimap"
 
