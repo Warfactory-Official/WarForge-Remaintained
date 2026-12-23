@@ -30,7 +30,7 @@ jobs:
 
     env:
       CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID || '1340172' }}
-      MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID || 'oKqJzTkl' }}
+      MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID || '2oTs5GKQ' }}
       RELEASE_TYPE: ${{ github.event.inputs.release_type || vars.RELEASE_TYPE || 'release' }}
       CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY || secrets.CF_API_TOKEN }}
       MODRINTH_API_KEY: ${{ secrets.MODRINTH_API_KEY || secrets.MPR_TOKEN }}
