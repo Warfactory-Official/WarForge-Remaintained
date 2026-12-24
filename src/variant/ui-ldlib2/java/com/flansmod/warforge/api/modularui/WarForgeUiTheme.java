@@ -1,5 +1,6 @@
 package com.flansmod.warforge.api.modularui;
 
+import com.lowdragmc.lowdraglib2.gui.texture.ColorBorderTexture;
 import com.lowdragmc.lowdraglib2.gui.texture.ColorRectTexture;
 import com.lowdragmc.lowdraglib2.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib2.gui.texture.ItemStackTexture;
@@ -70,6 +71,8 @@ public final class WarForgeUiTheme {
     public static int DANGER_FILL;
     public static int DANGER_HOVER_FILL;
     public static int NO_FACTION_STRIPE;
+    /** panelStyle = plates; else flat boxes on a vanilla panel. */
+    public static boolean PLATES;
 
     public static final int PLATE_CUT = 3;
     public static final int CONTENT_LEFT = 12;
@@ -90,11 +93,15 @@ public final class WarForgeUiTheme {
     }
 
     public static IGuiTexture plate(int fill, int edge) {
-        return new PlateTexture(fill, edge, edge);
+        return PLATES ? new PlateTexture(fill, edge, edge) : bordered(fill, edge);
     }
 
     public static IGuiTexture buttonPlate(int fill, int ring) {
-        return new PlateTexture(fill, ring, HEADER_BORDER, true);
+        return PLATES ? new PlateTexture(fill, ring, HEADER_BORDER, true) : bordered(fill, HEADER_BORDER);
+    }
+
+    private static IGuiTexture bordered(int fill, int border) {
+        return IGuiTexture.group(new ColorRectTexture(fill), new ColorBorderTexture(-1, border));
     }
 
     public static IGuiTexture outlinedPlate(int fill) {
@@ -138,6 +145,9 @@ public final class WarForgeUiTheme {
     private static UIElement backdrop(boolean client) {
         UIElement backdrop = new UIElement();
         if (client) {
+            if (!PLATES) {
+                return new VanillaPanelElement();
+            }
             backdrop.style(s -> s.background(plate(PANEL_FILL, PANEL_BORDER)));
         }
         return backdrop;
@@ -424,6 +434,15 @@ public final class WarForgeUiTheme {
 
     public static Button dangerButton(String label, int width, Runnable action) {
         return dangerButton(label, width, BUTTON_HEIGHT, action);
+    }
+
+    /** Button beside a slot grid: stock grey unless PLATES. */
+    public static Button sideButton(String label, int width, int height) {
+        if (PLATES) {
+            return actionButton(label, width, true);
+        }
+        Button button = button(label, width, height, TEXT_PRIMARY);
+        return skin(button, bordered(0xFF6F6F6F, 0xFF000000), bordered(0xFF8C8C8C, 0xFFFFFFFF), bordered(0xFF8C8C8C, 0xFFFFFFFF));
     }
 
     public static Button closeButton(UIElement panel, int panelWidth, boolean client) {

@@ -24,6 +24,10 @@ import java.util.Map;
 
 public final class WarForgeUiThemeLoader {
     static final String FILE = "ui_theme.json";
+    static final String STYLE = "panelStyle";
+
+    record Theme(boolean plates, Map<String, Integer> colours) {
+    }
 
     private WarForgeUiThemeLoader() {
     }
@@ -44,7 +48,14 @@ public final class WarForgeUiThemeLoader {
         return key.toString();
     }
 
-    static Map<String, Integer> parse(JsonObject json) {
+    static Theme parse(JsonObject json) {
+        if (!json.has(STYLE)) {
+            throw new IllegalStateException(FILE + ": missing " + STYLE);
+        }
+        String style = json.get(STYLE).getAsString();
+        if (!style.equals("vanilla") && !style.equals("plates")) {
+            throw new IllegalStateException(FILE + ": " + STYLE + " = " + style + " is not vanilla or plates");
+        }
         Map<String, Integer> colours = new LinkedHashMap<>();
         for (Field field : colourFields()) {
             String key = key(field.getName());
@@ -54,11 +65,11 @@ public final class WarForgeUiThemeLoader {
             colours.put(key, argb(key, json.get(key).getAsString()));
         }
         for (String key : json.keySet()) {
-            if (!colours.containsKey(key)) {
+            if (!colours.containsKey(key) && !key.equals(STYLE)) {
                 throw new IllegalStateException(FILE + ": unknown " + key);
             }
         }
-        return colours;
+        return new Theme(style.equals("plates"), colours);
     }
 
     static int argb(String key, String hex) {
@@ -69,19 +80,20 @@ public final class WarForgeUiThemeLoader {
         return (int) (hex.length() == 7 ? 0xFF000000L | value : value);
     }
 
-    static void apply(Map<String, Integer> colours) {
+    static void apply(Theme theme) {
+        WarForgeUiTheme.PLATES = theme.plates();
         try {
             for (Field field : colourFields()) {
-                field.setInt(null, colours.get(key(field.getName())));
+                field.setInt(null, theme.colours().get(key(field.getName())));
             }
         } catch (IllegalAccessException e) {
             throw new IllegalStateException(e);
         }
     }
 
-    static final class Reload extends SimplePreparableReloadListener<Map<String, Integer>> {
+    static final class Reload extends SimplePreparableReloadListener<Theme> {
         @Override
-        protected Map<String, Integer> prepare(ResourceManager manager, ProfilerFiller profiler) {
+        protected Theme prepare(ResourceManager manager, ProfilerFiller profiler) {
             Resource resource = manager.getResource(Ids.of(Tags.MODID, FILE))
                     .orElseThrow(() -> new IllegalStateException("missing " + FILE));
             try (Reader reader = new InputStreamReader(resource.open(), StandardCharsets.UTF_8)) {
@@ -92,8 +104,8 @@ public final class WarForgeUiThemeLoader {
         }
 
         @Override
-        protected void apply(Map<String, Integer> colours, ResourceManager manager, ProfilerFiller profiler) {
-            WarForgeUiThemeLoader.apply(colours);
+        protected void apply(Theme theme, ResourceManager manager, ProfilerFiller profiler) {
+            WarForgeUiThemeLoader.apply(theme);
         }
     }
 }

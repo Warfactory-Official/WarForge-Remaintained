@@ -2,6 +2,7 @@
 
 ## 2.6.0
 
+- Menus and inventory buttons: stock look by default. Resource packs choose it in `assets/warforge/ui_theme.json` (`panelStyle`: `vanilla` or `plates`).
 - `Whole World Claim Map` defaults to false. Existing configs keep their value.
 - Shared faction map: terrain explored by members, on JourneyMap and Xaero.
 - Create Big Cannons: explosions, block edits and fluid fire respect claim protection.

@@ -12,6 +12,7 @@ import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class WarForgeUiThemeLoaderTest {
@@ -24,10 +25,11 @@ class WarForgeUiThemeLoaderTest {
 
     @Test
     void bundledFileSuppliesEveryColourKey() throws IOException {
-        var colours = assertDoesNotThrow(() -> WarForgeUiThemeLoader.parse(bundled()));
-        assertEquals(WarForgeUiThemeLoader.colourFields().size(), colours.size());
-        assertEquals(0xFF35363D, colours.get("panelFill"));
-        assertEquals(0xEE35363D, colours.get("sectionFill"));
+        var theme = assertDoesNotThrow(() -> WarForgeUiThemeLoader.parse(bundled()));
+        assertEquals(WarForgeUiThemeLoader.colourFields().size(), theme.colours().size());
+        assertFalse(theme.plates());
+        assertEquals(0xFF171B1F, theme.colours().get("headerFill"));
+        assertEquals(0xEE20262B, theme.colours().get("sectionFill"));
     }
 
     @Test
@@ -41,6 +43,13 @@ class WarForgeUiThemeLoaderTest {
     void unknownKeyRejected() throws IOException {
         JsonObject json = bundled();
         json.addProperty("headrFill", "#000000");
+        assertThrows(IllegalStateException.class, () -> WarForgeUiThemeLoader.parse(json));
+    }
+
+    @Test
+    void unknownStyleRejected() throws IOException {
+        JsonObject json = bundled();
+        json.addProperty("panelStyle", "plate");
         assertThrows(IllegalStateException.class, () -> WarForgeUiThemeLoader.parse(json));
     }
 
