@@ -5,6 +5,7 @@ import com.flansmod.warforge.common.faction.FactionIds;
 
 import com.flansmod.warforge.client.render.RenderBounds;
 import com.flansmod.warforge.common.blocks.ClaimBlockEntity;
+import com.flansmod.warforge.common.blocks.PoleMount;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -29,7 +30,7 @@ public class RenderTileEntityClaim implements BlockEntityRenderer<ClaimBlockEnti
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderState.extractBase(te, state, breakProgress);
         PoleFlagRenderer.extract(state, !te.getFaction().equals(FactionIds.NONE), te.getLevel(), te.getBlockPos(),
-                te.rotation, te.factionFlagId, te.getPoleLength(), partialTicks);
+                te.rotation, te.factionFlagId, te.getPoleLength(), partialTicks, PoleMount.of(te.getBlockState()));
     }
 
     @Override

@@ -1,5 +1,19 @@
 {
-    "variants": {
-        "": { "model": "warforge:block/reinforcedclaimblock" }
+  "variants": {
+    "facing=south": {
+      "model": "warforge:block/reinforcedclaimblock"
+    },
+    "facing=west": {
+      "model": "warforge:block/reinforcedclaimblock",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "warforge:block/reinforcedclaimblock",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "warforge:block/reinforcedclaimblock",
+      "y": 270
     }
+  }
 }

@@ -2,6 +2,7 @@ package com.flansmod.warforge.client;
 
 import com.flansmod.warforge.Tags;
 import com.flansmod.warforge.client.render.FlagGeometry;
+import com.flansmod.warforge.common.blocks.PoleMount;
 import com.flansmod.warforge.compat.Ids;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -29,14 +30,15 @@ public final class PoleFlagRenderer {
 
     public static void render(PoseStack pose, MultiBufferSource buffers, int packedOverlay,
                               Level level, BlockPos pos, int rotation, String flagId,
-                              float poleLength, float partialTicks) {
+                              float poleLength, float partialTicks, PoleMount mount) {
         BakedModel bakedModel = Minecraft.getInstance().getModelManager().getModel(POLE_MODEL);
         BlockState dummyState = Blocks.STONE.defaultBlockState();
 
         int poleLight = LevelRenderer.getLightColor(level, pos.above());
 
         pose.pushPose();
-        pose.translate(0.5D, 1.0D, 0.5D);
+        float length = poleLength + mount.extraLength();
+        pose.translate(mount.x(), mount.y(), mount.z());
         pose.mulPose(Axis.YP.rotationDegrees(rotation * 45.0F));
         pose.scale(FlagGeometry.MODEL_SCALE, FlagGeometry.MODEL_SCALE, FlagGeometry.MODEL_SCALE);
 
@@ -45,22 +47,24 @@ public final class PoleFlagRenderer {
 
         pose.pushPose();
         pose.translate(0.0D, FlagGeometry.SHAFT_BASE_Y, 0.0D);
-        pose.scale(1.0F, FlagGeometry.shaftStretch(poleLength), 1.0F);
+        pose.scale(1.0F, FlagGeometry.shaftStretch(length), 1.0F);
         pose.translate(0.0D, -FlagGeometry.SHAFT_BASE_Y, 0.0D);
         PoseStack.Pose shaftPose = pose.last();
 
         RandomSource random = RandomSource.create();
         for (Direction dir : Direction.values()) {
             for (BakedQuad quad : bakedModel.getQuads(dummyState, dir, random)) {
-                consumer.putBulkData(isShaftQuad(quad) ? shaftPose : basePose, quad, 1.0F, 1.0F, 1.0F, poleLight, packedOverlay);
+                if (mount.pedestal() || isShaftQuad(quad))
+                    consumer.putBulkData(isShaftQuad(quad) ? shaftPose : basePose, quad, 1.0F, 1.0F, 1.0F, poleLight, packedOverlay);
             }
         }
         for (BakedQuad quad : bakedModel.getQuads(dummyState, null, random)) {
-            consumer.putBulkData(isShaftQuad(quad) ? shaftPose : basePose, quad, 1.0F, 1.0F, 1.0F, poleLight, packedOverlay);
+            if (mount.pedestal() || isShaftQuad(quad))
+                consumer.putBulkData(isShaftQuad(quad) ? shaftPose : basePose, quad, 1.0F, 1.0F, 1.0F, poleLight, packedOverlay);
         }
         pose.popPose();
 
-        renderFlag(pose, buffers, level, poleLight, packedOverlay, flagId, FlagGeometry.bannerTop(poleLength), partialTicks);
+        renderFlag(pose, buffers, level, poleLight, packedOverlay, flagId, FlagGeometry.bannerTop(length), partialTicks);
 
         pose.popPose();
     }

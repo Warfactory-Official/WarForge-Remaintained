@@ -1,5 +1,19 @@
 {
-    "variants": {
-        "": { "model": "warforge:block/siegecampblock" }
+  "variants": {
+    "facing=south": {
+      "model": "warforge:block/siegecampblock"
+    },
+    "facing=west": {
+      "model": "warforge:block/siegecampblock",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "warforge:block/siegecampblock",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "warforge:block/siegecampblock",
+      "y": 270
     }
+  }
 }

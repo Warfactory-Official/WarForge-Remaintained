@@ -18,6 +18,7 @@ public final class BlockEntityRenderers {
     private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Content.TE_CITADEL.get(), ctx -> new RenderTileEntityClaim());
         event.registerBlockEntityRenderer(Content.TE_BASIC_CLAIM.get(), ctx -> new RenderTileEntityClaim());
+        event.registerBlockEntityRenderer(Content.TE_REINFORCED_CLAIM.get(), ctx -> new RenderTileEntityClaim());
         event.registerBlockEntityRenderer(Content.TE_SIEGE_CAMP.get(), ctx -> new RenderTileEntityClaim());
         event.registerBlockEntityRenderer(Content.TE_FOB.get(), ctx -> new RenderTileEntityFob());
         event.registerBlockEntityRenderer(Content.TE_DUMMY.get(), RenderTileEntityDummy::new);

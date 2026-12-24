@@ -1,8 +1,19 @@
 {
-    "variants": {
-        "facing=north": { "model": "warforge:block/citadelblock" },
-        "facing=south": { "model": "warforge:block/citadelblock", "y": 180 },
-        "facing=west": { "model": "warforge:block/citadelblock", "y": 270 },
-        "facing=east": { "model": "warforge:block/citadelblock", "y": 90 }
+  "variants": {
+    "facing=south": {
+      "model": "warforge:block/citadelblock"
+    },
+    "facing=west": {
+      "model": "warforge:block/citadelblock",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "warforge:block/citadelblock",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "warforge:block/citadelblock",
+      "y": 270
     }
+  }
 }

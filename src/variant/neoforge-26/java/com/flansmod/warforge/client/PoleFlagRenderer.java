@@ -1,6 +1,7 @@
 package com.flansmod.warforge.client;
 
 import com.flansmod.warforge.client.render.FlagGeometry;
+import com.flansmod.warforge.common.blocks.PoleMount;
 import com.flansmod.warforge.compat.ClientCompat26;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.QuadInstance;
@@ -29,20 +30,22 @@ public final class PoleFlagRenderer {
         public int rotation;
         public @Nullable String flagId;
         public float poleLength;
+        public @Nullable PoleMount mount;
         public int poleLight;
         public float waveTime;
         public final QuadInstance quad = new QuadInstance();
     }
 
     public static void extract(State state, boolean visible, Level level, BlockPos pos, int rotation, String flagId,
-                               float poleLength, float partialTicks) {
+                               float poleLength, float partialTicks, PoleMount mount) {
         state.visible = visible;
         if (!visible) {
             return;
         }
         state.rotation = rotation;
         state.flagId = flagId;
-        state.poleLength = poleLength;
+        state.mount = mount;
+        state.poleLength = poleLength + mount.extraLength();
         state.poleLight = ClientCompat26.lightCoords(level, pos.above());
         state.waveTime = FlagGeometry.waveTime(level.getGameTime(), partialTicks);
     }
@@ -55,7 +58,8 @@ public final class PoleFlagRenderer {
         int packedOverlay = OverlayTexture.NO_OVERLAY;
 
         pose.pushPose();
-        pose.translate(0.5D, 1.0D, 0.5D);
+        PoleMount mount = state.mount;
+        pose.translate(mount.x(), mount.y(), mount.z());
         pose.mulPose(Axis.YP.rotationDegrees(state.rotation * 45.0F));
         pose.scale(FlagGeometry.MODEL_SCALE, FlagGeometry.MODEL_SCALE, FlagGeometry.MODEL_SCALE);
 
@@ -75,7 +79,8 @@ public final class PoleFlagRenderer {
             instance.setOverlayCoords(packedOverlay);
             collector.submitCustomGeometry(pose, RenderTypes.cutoutMovingBlock(), (p, consumer) -> {
                 for (BakedQuad quad : model.getAll()) {
-                    consumer.putBakedQuad(isShaftQuad(quad) ? shaftPose : basePose, quad, instance);
+                    if (mount.pedestal() || isShaftQuad(quad))
+                        consumer.putBakedQuad(isShaftQuad(quad) ? shaftPose : basePose, quad, instance);
                 }
             });
         }

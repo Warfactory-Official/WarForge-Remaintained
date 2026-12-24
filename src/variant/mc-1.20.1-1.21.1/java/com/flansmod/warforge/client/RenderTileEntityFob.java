@@ -4,6 +4,7 @@ import com.flansmod.warforge.client.render.RenderDistances;
 import com.flansmod.warforge.common.faction.FactionIds;
 
 import com.flansmod.warforge.common.blocks.FobBlockEntity;
+import com.flansmod.warforge.common.blocks.PoleMount;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -18,7 +19,7 @@ public class RenderTileEntityFob implements BlockEntityRenderer<FobBlockEntity> 
                        int packedLight, int packedOverlay) {
         if (te.ownerFaction.equals(FactionIds.NONE)) return;
         PoleFlagRenderer.render(pose, buffers, packedOverlay, te.getLevel(), te.getBlockPos(),
-                0, te.factionFlagId, te.getPoleLength(), partialTicks);
+                0, te.factionFlagId, te.getPoleLength(), partialTicks, PoleMount.of(te.getBlockState()));
     }
 
     @Override

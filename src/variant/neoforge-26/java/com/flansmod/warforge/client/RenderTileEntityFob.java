@@ -4,6 +4,7 @@ import com.flansmod.warforge.client.render.RenderDistances;
 import com.flansmod.warforge.common.faction.FactionIds;
 
 import com.flansmod.warforge.common.blocks.FobBlockEntity;
+import com.flansmod.warforge.common.blocks.PoleMount;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -27,7 +28,7 @@ public class RenderTileEntityFob implements BlockEntityRenderer<FobBlockEntity, 
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderState.extractBase(te, state, breakProgress);
         PoleFlagRenderer.extract(state, !te.ownerFaction.equals(FactionIds.NONE), te.getLevel(), te.getBlockPos(),
-                0, te.factionFlagId, te.getPoleLength(), partialTicks);
+                0, te.factionFlagId, te.getPoleLength(), partialTicks, PoleMount.of(te.getBlockState()));
     }
 
     @Override

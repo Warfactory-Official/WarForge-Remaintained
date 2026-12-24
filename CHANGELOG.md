@@ -3,6 +3,7 @@
 ## 2.6.0
 
 - Menus and inventory buttons: stock look by default. Resource packs choose it in `assets/warforge/ui_theme.json` (`panelStyle`: `vanilla` or `plates`).
+- New claim, reinforced claim, citadel and siege camp models in vanilla textures; they face the placer. Reinforced claim shows its flag.
 - `Whole World Claim Map` defaults to false. Existing configs keep their value.
 - Shared faction map: terrain explored by members, on JourneyMap and Xaero.
 - Create Big Cannons: explosions, block edits and fluid fire respect claim protection.

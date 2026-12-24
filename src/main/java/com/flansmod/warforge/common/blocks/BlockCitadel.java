@@ -46,7 +46,8 @@ public class BlockCitadel extends MultiBlockColumn implements EntityBlock, IMult
     public BlockCitadel(BlockBehaviour.Properties properties) {
         super(properties
                 .strength(-1.0F, 30000000.0F)
-                .noLootTable());
+                .noLootTable()
+                .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
