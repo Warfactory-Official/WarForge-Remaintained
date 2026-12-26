@@ -11,7 +11,7 @@ authors="${mod_authors}"
 description='''
 ${mod_description}
 '''
-logoFile=""
+logoFile="warforge_logo.png"
 
 # Mixin configs (loaded in dev runs and from the built jar alike).
 [[mixins]]

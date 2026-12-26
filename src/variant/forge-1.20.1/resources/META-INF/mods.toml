@@ -11,7 +11,7 @@ authors="${mod_authors}"
 description='''
 ${mod_description}
 '''
-logoFile=""
+logoFile="warforge_logo.png"
 
 # Mixin configs are listed in the jar manifest (MixinConfigs) on Forge.
 
