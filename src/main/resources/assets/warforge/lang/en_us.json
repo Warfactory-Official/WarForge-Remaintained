@@ -564,6 +564,7 @@
 	"warforge.common.camp_no_faction": "This siege camp is not bound to a valid faction",
 	"warforge.common.fob_pickup_officer_only": "Only an officer of the owning faction can pick up this FOB",
 	"warforge.common.fob_pickup_in_siege": "You cannot pick up a FOB while your faction is in a siege",
+	"warforge.common.ender_chest_disabled": "Ender chests are disabled on this server",
 	"warforge.common.fob_pickup_denied": "You are not allowed to pick up this FOB",
 	"warforge.common.fob_pickup_siege_zone": "You cannot pick up a FOB inside a siege zone",
 	"warforge.common.fob_picked_up": "Picked up the FOB",

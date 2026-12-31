@@ -181,6 +181,7 @@ public class WarForgeConfig {
         }
     }
 
+    public static boolean BLOCK_ENDER_CHEST = false;
     public static boolean ENABLE_F_HOME_COMMAND = true;
     public static boolean ALLOW_F_HOME_BETWEEN_DIMENSIONS = false;
     public static int NUM_TICKS_FOR_WARP_COMMANDS = 20 * 20;
@@ -411,6 +412,7 @@ public class WarForgeConfig {
     private static ModConfigSpec.ConfigValue<String> JOURNEYMAP_VEIN_MODE_V;
     private static ModConfigSpec.IntValue JOURNEYMAP_VEIN_AUTO_RADIUS_V;
 
+    private static ModConfigSpec.BooleanValue BLOCK_ENDER_CHEST_V;
     private static ModConfigSpec.BooleanValue ENABLE_F_HOME_COMMAND_V;
     private static ModConfigSpec.BooleanValue ALLOW_F_HOME_BETWEEN_DIMENSIONS_V;
     private static ModConfigSpec.BooleanValue ENABLE_SPAWN_COMMAND_V;
@@ -585,6 +587,7 @@ public class WarForgeConfig {
         cfg.pop();
 
         cfg.push(CATEGORY_WARPS);
+        BLOCK_ENDER_CHEST_V = cfg.comment("Prevent players from opening ender chests").define("Disable Ender Chest", BLOCK_ENDER_CHEST);
         ENABLE_F_HOME_COMMAND_V = cfg.comment("Allow players to use /f home to teleport to their citadel").define("Enable /f home Command", ENABLE_F_HOME_COMMAND);
         ALLOW_F_HOME_BETWEEN_DIMENSIONS_V = cfg.comment("Allow players to use /f home when in a different dimension to their citadel").define("Allow /f home across dimensions", ALLOW_F_HOME_BETWEEN_DIMENSIONS);
         ENABLE_SPAWN_COMMAND_V = cfg.comment("Allow players to use /spawn to teleport to the world spawn").define("Enable /spawn Command", ENABLE_SPAWN_COMMAND);
@@ -898,6 +901,7 @@ public class WarForgeConfig {
         JOURNEYMAP_VEIN_MODE = ENABLE_CHUNK_VEINS ? parseJourneyMapMode(src.string(JOURNEYMAP_VEIN_MODE_V)) : JM_MODE_DISABLED;
         JOURNEYMAP_VEIN_AUTO_RADIUS = src.integer(JOURNEYMAP_VEIN_AUTO_RADIUS_V);
 
+        BLOCK_ENDER_CHEST = src.bool(BLOCK_ENDER_CHEST_V);
         ENABLE_F_HOME_COMMAND = src.bool(ENABLE_F_HOME_COMMAND_V);
         ALLOW_F_HOME_BETWEEN_DIMENSIONS = src.bool(ALLOW_F_HOME_BETWEEN_DIMENSIONS_V);
         ENABLE_SPAWN_COMMAND = src.bool(ENABLE_SPAWN_COMMAND_V);

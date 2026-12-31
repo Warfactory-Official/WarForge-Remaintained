@@ -10,6 +10,7 @@
 - WF Chat: faction and ally channels. Optional dep `wfchat`.
 - `/f fob establish|warp`.
 - Bundled flags ship again.
+- `Disable Ender Chest` (default false) back; the chest stays in place.
 - Inventory buttons: configurable anchor (LEFT default, RIGHT, TOP, BOTTOM) and offsets in the client config; LEFT no longer sits under the potion-effect list.
 - TOP-anchored HUD (siege, area, vein) starts below boss bars.
 - 1.20.1/1.21.1: claim borders no longer visible through terrain under Sodium.

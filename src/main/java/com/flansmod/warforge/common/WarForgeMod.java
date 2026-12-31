@@ -47,6 +47,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -243,6 +244,16 @@ public class WarForgeMod {
         }
         event.setCanceled(true);
         BlockFob.tryPickUp(level, event.getPos(), player, fobTe);
+    }
+
+    @SubscribeEvent
+    public void enderChestInteract(RightClickBlock event) {
+        if (!WarForgeConfig.BLOCK_ENDER_CHEST || event.getLevel().isClientSide()
+                || !event.getLevel().getBlockState(event.getPos()).is(Blocks.ENDER_CHEST)) {
+            return;
+        }
+        event.setCanceled(true);
+        event.getEntity().sendSystemMessage(Component.translatable("warforge.common.ender_chest_disabled"));
     }
 
     @SubscribeEvent
