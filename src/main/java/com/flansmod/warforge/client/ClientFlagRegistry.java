@@ -2,8 +2,6 @@ package com.flansmod.warforge.client;
 
 import com.flansmod.warforge.Tags;
 import com.flansmod.warforge.client.render.DynamicTextures;
-import com.flansmod.warforge.client.render.Images;
-import com.flansmod.warforge.client.util.ColorUtil;
 import com.flansmod.warforge.common.WarForgeMod;
 import com.flansmod.warforge.compat.ClientCompat;
 import com.flansmod.warforge.compat.Ids;
@@ -12,13 +10,12 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.resources.ResourceLocation;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.CompletableFuture;
 
 public final class ClientFlagRegistry {
     /** Upper bound on the parts of one flag image; the server splits at 30 kB. */
@@ -29,6 +26,8 @@ public final class ClientFlagRegistry {
     private static final Object2ObjectOpenHashMap<String, ResourceLocation> TEXTURES = new Object2ObjectOpenHashMap<>();
     private static final Object2ObjectOpenHashMap<String, int[]> DIMENSIONS = new Object2ObjectOpenHashMap<>();
     private static final Object2ObjectOpenHashMap<String, FlagAssembly> ASSEMBLIES = new Object2ObjectOpenHashMap<>();
+    /** Newest image per flag; a decode that is no longer in here is dropped. */
+    private static final Object2ObjectOpenHashMap<String, byte[]> DECODING = new Object2ObjectOpenHashMap<>();
     private static final ObjectArrayList<String> AVAILABLE_FLAGS = new ObjectArrayList<>();
     private static final List<String> AVAILABLE_FLAGS_VIEW = Collections.unmodifiableList(AVAILABLE_FLAGS);
 
@@ -43,6 +42,7 @@ public final class ClientFlagRegistry {
         TEXTURES.clear();
         DIMENSIONS.clear();
         ASSEMBLIES.clear();
+        DECODING.clear();
         AVAILABLE_FLAGS.clear();
     }
 
@@ -72,7 +72,8 @@ public final class ClientFlagRegistry {
         if (assembly.isComplete()) {
             ASSEMBLIES.remove(flagId);
             byte[] bytes = assembly.join();
-            ClientCompat.runLater(() -> registerCustomFlag(flagId, width, height, bytes));
+            DECODING.put(flagId, bytes);
+            CompletableFuture.runAsync(() -> decode(flagId, width, height, bytes));
         }
     }
 
@@ -90,17 +91,21 @@ public final class ClientFlagRegistry {
         return DIMENSIONS.get(flagId);
     }
 
-    private static void registerCustomFlag(String flagId, int width, int height, byte[] bytes) {
+    private static void decode(String flagId, int width, int height, byte[] bytes) {
+        NativeImage image;
         try {
-            BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
-            if (image == null) {
-                WarForgeMod.LOGGER.warn("Flag {} is not a decodable image", flagId);
-                return;
-            }
-            register(flagId, bufferedImageToNativeImage(image), width, height);
+            image = NativeImage.read(new ByteArrayInputStream(bytes));
         } catch (IOException e) {
             WarForgeMod.LOGGER.warn("Could not read the image of flag {}", flagId, e);
+            return;
         }
+        ClientCompat.runLater(() -> {
+            if (DECODING.remove(flagId, bytes)) {
+                register(flagId, image, width, height);
+            } else {
+                image.close();
+            }
+        });
     }
 
     private static ResourceLocation register(String flagId, NativeImage image, int width, int height) {
@@ -123,19 +128,6 @@ public final class ClientFlagRegistry {
             }
         }
         return out.toString();
-    }
-
-    private static NativeImage bufferedImageToNativeImage(BufferedImage image) {
-        int w = image.getWidth();
-        int h = image.getHeight();
-        int[] argb = image.getRGB(0, 0, w, h, null, 0, w);
-        NativeImage nativeImage = new NativeImage(w, h, false);
-        for (int y = 0; y < h; y++) {
-            for (int x = 0; x < w; x++) {
-                Images.setPixelABGR(nativeImage, x, y, ColorUtil.swapRedBlue(argb[y * w + x]));
-            }
-        }
-        return nativeImage;
     }
 
     private static final class FlagAssembly {

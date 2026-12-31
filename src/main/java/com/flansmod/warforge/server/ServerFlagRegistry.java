@@ -19,6 +19,7 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -82,7 +83,11 @@ public class ServerFlagRegistry {
                     if (in == null) {
                         throw new IOException("missing " + name + ".png");
                     }
-                    tryLoadCustomFlag(name, in.readAllBytes());
+                    if (isCustomFlagAvailable(name)) {
+                        byte[] png = in.readAllBytes();
+                        ByteBuffer header = ByteBuffer.wrap(png);
+                        customFlags.put(name, new CustomFlagData(name, header.getInt(16), header.getInt(20), png));
+                    }
                 }
             }
         } catch (IOException e) {
